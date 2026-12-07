@@ -14,6 +14,8 @@
 
   <p>
     <a href="https://github.com/solivansoft/PickExplorer-releases/releases/latest"><strong>⬇️ Baixar Última Versão (.dmg)</strong></a>
+    &nbsp;&nbsp;•&nbsp;&nbsp;
+    <a href="https://solivansoft.github.io/PickExplorer-releases/demo.html"><strong>▶️ Ver Demonstração (2:10)</strong></a>
   </p>
 </div>
 
@@ -29,6 +31,12 @@ O **PickExplorer** une a velocidade de um app nativo em Swift/AppKit com a mecâ
   <img src="assets/pickexplorer-hero.jpg" alt="Grade e Visualizador do PickExplorer no macOS" width="860" />
   <br />
   <sub>Grade de miniaturas com foco independente pelo teclado + Visualizador Studio com cápsula HUD translúcida e EXIF.</sub>
+  <br /><br />
+  <a href="https://solivansoft.github.io/PickExplorer-releases/demo.html">
+    <img src="assets/demo-thumb.jpg" alt="Assistir demonstração do PickExplorer" width="260" />
+  </a>
+  <br />
+  <sub><a href="https://solivansoft.github.io/PickExplorer-releases/demo.html"><strong>▶️ Assistir demonstração rápida com áudio (2:10)</strong></a></sub>
 </div>
 
 ---
