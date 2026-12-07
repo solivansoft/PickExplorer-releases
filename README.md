@@ -66,6 +66,10 @@ O **PickExplorer** une a velocidade de um app nativo em Swift/AppKit com a mecâ
 
 ## Instalação
 
+<div align="center">
+  <img src="assets/dmg-installer.jpg" alt="Instalador PickExplorer DMG" width="520" />
+</div>
+
 1. Baixe o arquivo **`PickExplorer-x.x.x.dmg`** na página de [**Releases**](https://github.com/solivansoft/PickExplorer-releases/releases/latest).
 2. Abra o `.dmg` e arraste **PickExplorer** para a pasta **Applications (Aplicativos)**.
 3. Na primeira abertura (fora da Mac App Store), clique com o **botão direito > Abrir** para autorizar a execução no macOS.
