@@ -26,9 +26,9 @@ Quem fotografa ou organiza centenas de arquivos no Mac sente falta de duas coisa
 O **PickExplorer** une a velocidade de um app nativo em Swift/AppKit com a mecânica clássica do Windows Explorer — pensado do zero para **fotógrafos, editores e criadores**.
 
 <div align="center">
-  <img src="assets/viewer-preview.jpg" alt="Visualizador de Fotos do PickExplorer" width="820" />
+  <img src="assets/pickexplorer-hero.jpg" alt="Grade e Visualizador do PickExplorer no macOS" width="860" />
   <br />
-  <sub>Visualizador em modo estúdio com marcação instantânea, linha de EXIF e cápsula HUD translúcida.</sub>
+  <sub>Grade de miniaturas com foco independente pelo teclado + Visualizador Studio com cápsula HUD translúcida e EXIF.</sub>
 </div>
 
 ---
