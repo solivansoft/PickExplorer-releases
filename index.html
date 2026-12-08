@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PickExplorer — Fast Photo Culling for Mac</title>
+  <meta name="description" content="Native macOS photo culling and keyboard-first file picker. Compare sharpness side-by-side, pick without losing selection, pay once forever." />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090908;
+      --fg: #f5f3ee;
+      --muted: #8f8d87;
+      --line: rgba(245, 243, 238, 0.11);
+      --accent: #f5f3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+    }
+    .nav-links a, .lang-btn {
+      color: var(--muted);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover, .lang-btn:hover { color: var(--fg); }
+
+    .hero {
+      padding: 96px 0 64px;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(38px, 5.6vw, 68px);
+      font-weight: 650;
+      letter-spacing: -0.038em;
+      line-height: 1.06;
+      max-width: 780px;
+      margin: 0 auto 22px;
+    }
+    .sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 38px;
+      font-weight: 400;
+    }
+    .cta-primary {
+      display: inline-block;
+      background: var(--fg);
+      color: var(--bg);
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cta-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .meta {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    .meta a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+    .showcase {
+      margin: 24px 0 96px;
+    }
+    .showcase img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+      display: block;
+    }
+
+    .specs {
+      border-top: 1px solid var(--line);
+      padding: 72px 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 44px;
+    }
+    .spec-idx {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+    .spec h3 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .spec p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 0 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 20px; }
+    footer a:hover { color: var(--fg); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.png" alt="PickExplorer" />
+        <span>PickExplorer</span>
+      </a>
+      <div class="nav-links">
+        <a href="demo.html" data-en="Watch Demo" data-pt="Ver Demonstração">Watch Demo</a>
+        <a href="support.html" data-en="Support" data-pt="Suporte">Support</a>
+        <a href="privacy.html" data-en="Privacy" data-pt="Privacidade">Privacy</a>
+        <button class="lang-btn" id="langToggle" type="button">PT / EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow" data-en="NATIVE SWIFT & APPKIT • ZERO SUBSCRIPTIONS" data-pt="SWIFT & APPKIT NATIVO • SEM ASSINATURA">
+        NATIVE SWIFT &amp; APPKIT • ZERO SUBSCRIPTIONS
+      </div>
+      <h1 data-en="Cull 1,000 photos on Mac at keyboard speed." data-pt="Selecione 1.000 fotos no Mac na velocidade do teclado.">
+        Cull 1,000 photos on Mac at keyboard speed.
+      </h1>
+      <p class="sub" data-en="Jump and pick shots without losing your selection, inspect sharpness side-by-side at 100% zoom, and move your keepers in one click." data-pt="Navegue pulando fotos sem perder a seleção, compare nitidez lado a lado com zoom 100% e mova as escolhidas em um clique.">
+        Jump and pick shots without losing your selection, inspect sharpness side-by-side at 100% zoom, and move your keepers in one click.
+      </p>
+      <a class="cta-primary" href="https://github.com/solivansoft/PickExplorer-releases/releases/latest" data-en="Download for macOS" data-pt="Baixar para macOS">
+        Download for macOS
+      </a>
+      <div class="meta">
+        macOS 14.0+ &bull; Apple Silicon &bull;
+        <a href="demo.html" data-en="Watch 2-min narrated tour" data-pt="Assistir tour narrado (2 min)">Watch 2-min narrated tour</a>
+      </div>
+    </section>
+
+    <section class="showcase">
+      <img src="assets/pickexplorer-hero.jpg" alt="PickExplorer Studio Grid and Darkroom Viewer" />
+    </section>
+
+    <section class="specs">
+      <div class="spec">
+        <div class="spec-idx">01</div>
+        <h3 data-en="Decoupled Keyboard Focus" data-pt="Foco Independente no Teclado">Decoupled Keyboard Focus</h3>
+        <p data-en="Move focus freely with Option + Arrows and toggle picks with Space—Windows Explorer muscle memory, native on Mac." data-pt="Mova apenas o foco com Option + Setas e marque com Espaço — a agilidade do Windows Explorer nativa no Mac.">
+          Move focus freely with Option + Arrows and toggle picks with Space—Windows Explorer muscle memory, native on Mac.
+        </p>
+      </div>
+      <div class="spec">
+        <div class="spec-idx">02</div>
+        <h3 data-en="2-Up Synced Comparison" data-pt="Comparação Lado a Lado">2-Up Synced Comparison</h3>
+        <p data-en="Press C on any two frames to lock 100% zoom and pan side-by-side. Verify eye focus in milliseconds." data-pt="Aperte C em duas fotos para travar zoom 100% e arrasto sincronizados. Confira o foco no olho em milissegundos.">
+          Press C on any two frames to lock 100% zoom and pan side-by-side. Verify eye focus in milliseconds.
+        </p>
+      </div>
+      <div class="spec">
+        <div class="spec-idx">03</div>
+        <h3 data-en="One-Click Batch Curation" data-pt="Curadoria em Lote em 1 Clique">One-Click Batch Curation</h3>
+        <p data-en="Send all picked shots into a Selecionadas folder, drag straight to Lightroom, or forward to WhatsApp & Telegram." data-pt="Envie todas as escolhidas para a pasta Selecionadas, arraste pro Lightroom ou encaminhe para WhatsApp e Telegram.">
+          Send all picked shots into a Selecionadas folder, drag straight to Lightroom, or forward to WhatsApp &amp; Telegram.
+        </p>
+      </div>
+      <div class="spec">
+        <div class="spec-idx">04</div>
+        <h3 data-en="Pay Once, Yours Forever" data-pt="Compra Única Vitalícia">Pay Once, Yours Forever</h3>
+        <p data-en="100% local execution. Zero cloud uploads, zero telemetry, and no recurring monthly fee." data-pt="Execução 100% local. Zero upload para nuvem, zero coleta de dados e nenhuma mensalidade.">
+          100% local execution. Zero cloud uploads, zero telemetry, and no recurring monthly fee.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 PickExplorer. Built natively for macOS.</span>
+      <div>
+        <a href="demo.html">Demo</a>
+        <a href="support.html" data-en="Support" data-pt="Suporte">Support</a>
+        <a href="privacy.html" data-en="Privacy Policy" data-pt="Política de Privacidade">Privacy Policy</a>
+        <a href="https://github.com/solivansoft/PickExplorer-releases/releases">Releases</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      let lang = (navigator.language || 'en').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-en]').forEach(el => {
+          el.textContent = el.getAttribute('data-' + lang);
+        });
+      }
+      document.getElementById('langToggle').addEventListener('click', () => {
+        lang = (lang === 'pt') ? 'en' : 'pt';
+        applyLang();
+      });
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
